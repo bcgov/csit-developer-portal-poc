@@ -1,10 +1,13 @@
+import { useEffect } from 'react';
 import { createPlugin } from '@backstage/core-plugin-api';
 
 import {
 	createTechDocsAddonExtension,
+	useShadowRoot,
 	TechDocsAddonLocations,
 } from '@backstage/plugin-techdocs-react';
 import { GitAuditStylesAddon } from './addons/GitAuditStyles';
+import { observeMermaidFlowcharts } from './addons/mermaidAccessibility';
 import { TocFixer } from './addons/TocFixer';
 
 export const tocFix2Plugin = createPlugin({
@@ -27,5 +30,19 @@ export const GitAuditStyles = tocFix2Plugin.provide(
     name: 'GitAuditStyles',
     location: TechDocsAddonLocations.Content,
     component: GitAuditStylesAddon,
+  }),
+);
+
+function MermaidAccessibilityAddon() {
+  const root = useShadowRoot();
+  useEffect(() => (root ? observeMermaidFlowcharts(root) : undefined), [root]);
+  return null;
+}
+
+export const MermaidAccessibility = tocFix2Plugin.provide(
+  createTechDocsAddonExtension({
+    name: 'MermaidAccessibility',
+    location: TechDocsAddonLocations.Content,
+    component: MermaidAccessibilityAddon,
   }),
 );

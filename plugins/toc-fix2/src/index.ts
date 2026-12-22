@@ -1,1 +1,6 @@
-export { GitAuditStyles, tocFix2Plugin, TocFix } from './plugin';
+export {
+  GitAuditStyles,
+  MermaidAccessibility,
+  tocFix2Plugin,
+  TocFix,
+} from './plugin';
