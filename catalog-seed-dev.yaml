@@ -1,4 +1,3 @@
-# APS-5202: force catalog reprocess after orphan delete
 apiVersion: backstage.io/v1alpha1
 kind: Location
 metadata:
